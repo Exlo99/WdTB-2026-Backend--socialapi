@@ -7,5 +7,9 @@ import java.util.List;
 
 public interface SocialPostRepository extends JpaRepository<SocialPost, Long> {
 
+    // P1: posts written by a profile, ordered from newest to oldest.
+    List<SocialPost> findByAuthor_UsernameOrderByCreatedAtDesc(String username);
+
+    // Kept from LAB 03: derived query through the author relationship.
     List<SocialPost> findByAuthor_Username(String username);
 }
